@@ -48,7 +48,7 @@ jobs:
             "tests/js/*.test.js"
 
       - name: Install Build Wrapper
-        uses: SonarSource/sonarqube-scan-action/install-build-wrapper@v8
+        uses: SonarSource/sonarqube-scan-action/install-build-wrapper@v9
 
       - name: C++ tests with coverage (under Build Wrapper)
         run: |
@@ -66,7 +66,7 @@ jobs:
 
       - name: SonarQube Cloud scan
         if: env.SONAR_TOKEN != ''
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         with:
           args: >
             -Dsonar.organization=${{ vars.SONAR_ORGANIZATION || 'ervinnotari' }}
